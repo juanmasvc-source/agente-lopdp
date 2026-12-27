@@ -1,0 +1,23 @@
+{
+  "trata_datos": "si",
+  "base_legal": "no_se",
+  "consentimiento": "no",
+  "informacion": "si",
+  "derechos": "no",
+  "portabilidad": "no",
+  "trata_sensibles": "no",
+  "trata_menores": "no",
+  "usa_automatizadas": "no",
+  "seguridad": "no_se",
+  "riesgos": "no",
+  "alto_riesgo": "no",
+  "sector_publico": "no",
+  "vulneraciones": "no",
+  "usa_proveedores": "si",
+  "contratos_proveedores": "no",
+  "datos_fuera": "si",
+  "garantias_transferencia": "no_se",
+  "registro_nacional": "no",
+  "privacidad_diseno": "si",
+  "conservacion": "no"
+}
