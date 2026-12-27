@@ -1,0 +1,18 @@
+name: accion
+
+# Prueba la GitHub Action de este repositorio con el proyecto de ejemplo.
+on:
+  push:
+  pull_request:
+
+jobs:
+  accion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          carpeta: tests/fixtures/proyecto_ejemplo
+          docs: tests/fixtures/docs_ejemplo/politica_privacidad_incompleta.md
+      - name: El informe existe
+        run: grep -q "Informe de cumplimiento LOPDP" informe-lopdp.md

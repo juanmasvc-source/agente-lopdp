@@ -43,3 +43,15 @@ def test_respuesta_invalida(tmp_path):
 
 def test_carpeta_inexistente(tmp_path):
     assert main(["--codigo", str(tmp_path / "no_existe"), "--sin-preguntas"]) == 2
+
+
+def test_la_accion_de_github_usa_opciones_que_existen():
+    import re
+    from pathlib import Path
+
+    from agente_lopdp.cli import construir_parser
+
+    accion = (Path(__file__).parent.parent / "action.yml").read_text(encoding="utf-8")
+    usadas = set(re.findall(r"(--[a-z-]+)", accion))
+    existentes = {o for a in construir_parser()._actions for o in a.option_strings}
+    assert usadas and usadas <= existentes

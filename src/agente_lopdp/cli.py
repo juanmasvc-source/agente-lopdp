@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, cuestionario, escaner_codigo, escaner_documentos, motor, reporte
+from . import __version__, cuestionario, escaner_codigo, escaner_documentos, motor, politica, reporte
 
 
 def _plantilla() -> str:
@@ -45,6 +45,8 @@ def construir_parser() -> argparse.ArgumentParser:
     p.add_argument("--nombre", default="tu negocio", help="Nombre del negocio para el informe.")
     p.add_argument("--formato", choices=("markdown", "json"), default="markdown")
     p.add_argument("--salida", metavar="ARCHIVO", help="Guardar el informe en un archivo.")
+    p.add_argument("--generar-politica", metavar="ARCHIVO.md",
+                   help="Además del informe, escribir un borrador de política de privacidad para tu negocio.")
     p.add_argument("--version", action="version", version=f"agente-lopdp {__version__}")
     return p
 
@@ -72,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
         respuestas = cuestionario.preguntar(forzadas=motor.preguntas_forzadas(codigo))
 
     evaluacion = motor.evaluar(respuestas, codigo, documentos)
+    if args.generar_politica:
+        Path(args.generar_politica).write_text(politica.generar(args.nombre, evaluacion.respuestas, codigo), encoding="utf-8")
+        print(f"Borrador de política de privacidad guardado en {args.generar_politica}")
     texto = reporte.como_json(evaluacion) if args.formato == "json" else reporte.markdown(evaluacion, args.nombre)
     if args.salida:
         Path(args.salida).write_text(texto, encoding="utf-8")

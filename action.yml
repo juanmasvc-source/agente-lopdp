@@ -1,0 +1,47 @@
+name: "Agente LOPDP"
+description: "Revisa en cada push o pull request si tu proyecto cumple la Ley Orgánica de Protección de Datos Personales del Ecuador."
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  carpeta:
+    description: "Carpeta del código a revisar"
+    default: "."
+  docs:
+    description: "Carpeta o archivo con la política de privacidad y contratos (opcional)"
+    default: ""
+  respuestas:
+    description: "Archivo JSON con las respuestas del cuestionario (opcional)"
+    default: ""
+  fallar-si-no-cumple:
+    description: "Si es 'true', el chequeo falla cuando alguna obligación sale 'No cumple'"
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Instalar Agente LOPDP
+      shell: bash
+      run: pip install -q "$GITHUB_ACTION_PATH"
+    - name: Revisar cumplimiento
+      shell: bash
+      env:
+        CARPETA: ${{ inputs.carpeta }}
+        DOCS: ${{ inputs.docs }}
+        RESPUESTAS: ${{ inputs.respuestas }}
+        FALLAR: ${{ inputs.fallar-si-no-cumple }}
+      run: |
+        args=(--codigo "$CARPETA" --nombre "$GITHUB_REPOSITORY" --salida informe-lopdp.md)
+        if [ -n "$DOCS" ]; then args+=(--docs "$DOCS"); fi
+        if [ -n "$RESPUESTAS" ]; then args+=(--respuestas "$RESPUESTAS"); else args+=(--sin-preguntas); fi
+        set +e
+        agente-lopdp "${args[@]}"
+        codigo=$?
+        set -e
+        cat informe-lopdp.md >> "$GITHUB_STEP_SUMMARY"
+        if [ "$FALLAR" = "true" ] && [ "$codigo" -ne 0 ]; then
+          echo "::error::Hay obligaciones de la LOPDP que no se cumplen. Mira el resumen del chequeo."
+          exit 1
+        fi

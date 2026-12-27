@@ -27,11 +27,11 @@ ELEMENTOS_POLITICA = {
     "Destinatarios o terceros": [r"destinatario", r"terceros", r"compart(imos|ir|e)", r"proveedores", r"encargados?"],
     "Transferencias internacionales": [r"transferencia(s)? internacional", r"fuera (del pais|de ecuador)", r"otros paises", r"\bextranjero\b"],
     "Derechos del titular": [r"acceso", r"rectificacion", r"eliminacion|supresion", r"oposicion"],
-    "Cómo ejercer los derechos": [r"(ejercer|solicitar|enviar).{0,80}(correo|formulario|escrito|@)", r"@[\w-]+\.\w+"],
+    "Cómo ejercer los derechos": [r"(ejercer|solicitar|enviar|envie|escriba).{0,80}(correo|formulario|escrito|@)", r"@[\w-]+\.\w+"],
     "Retirar el consentimiento": [r"(retirar|revocar).{0,40}consentimiento"],
     "Portabilidad": [r"portabilidad"],
     "Reclamo ante la Autoridad": [r"superintendencia de proteccion de datos", r"autoridad de proteccion de datos", r"\breclamo\b|\bqueja\b|\bdenuncia\b"],
-    "Consecuencias de no entregar los datos": [r"(consecuencias?|si no (nos )?(entregas|proporcionas|facilitas))"],
+    "Consecuencias de no entregar los datos": [r"(consecuencias?|si no (nos )?(entregas?|proporcionas?|facilitas?))"],
 }
 
 ELEMENTOS_CONTRATO = {

@@ -20,6 +20,11 @@ tienen dinero para abogados y necesitan saber si cumplen la ley.
    que pide el Art. 12 y que tus contratos con proveedores tengan las cláusulas de encargo.
 4. **Te entrega un informe** con el estado de 18 obligaciones de la ley, cada una con su artículo,
    y los pasos para cumplir, ordenados por urgencia.
+5. **Te escribe el borrador de tu política de privacidad** con lo que encontró en tu código: qué
+   datos recoges, qué servicios los llevan fuera del país y los derechos que pide el Art. 12. Solo
+   completas lo que está entre corchetes.
+6. **Vigila tu proyecto en cada cambio**: como GitHub Action, revisa cada push o pull request y
+   deja el informe en el resumen del chequeo.
 
 Todo corre en tu computadora. Tu código y tus documentos no se envían a ningún servidor.
 
@@ -71,6 +76,33 @@ agente-lopdp --codigo . --respuestas respuestas.json --formato json
 | `--formato markdown\|json` | Formato del informe (Markdown por defecto). |
 | `--salida ARCHIVO` | Guarda el informe en un archivo. |
 | `--nombre TEXTO` | Nombre del negocio en el informe. |
+| `--generar-politica ARCHIVO` | Escribe un borrador de política de privacidad. |
+
+Borrador de política de privacidad, listo para completar:
+
+```sh
+agente-lopdp --codigo ./mi-proyecto --nombre "Mi Tienda" --generar-politica politica-privacidad.md
+```
+
+### En cada pull request (GitHub Actions)
+
+Crea `.github/workflows/lopdp.yml` en tu proyecto:
+
+```yaml
+name: lopdp
+on: [push, pull_request]
+jobs:
+  lopdp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: juanmasvc-source/agente-lopdp@main
+        with:
+          docs: docs/legal              # opcional
+          fallar-si-no-cumple: "false"  # "true" para bloquear cambios que no cumplen
+```
+
+El informe aparece en el resumen de cada ejecución.
 
 El programa termina con código `1` si alguna obligación sale como "No cumple", así que puedes
 usarlo en una revisión automática (por ejemplo, en GitHub Actions).
