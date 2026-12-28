@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Logo de Agente LOPDP" width="160" />
+  <img src="https://raw.githubusercontent.com/juanmasvc-source/agente-lopdp/main/assets/logo.svg" alt="Logo de Agente LOPDP" width="160" />
 </p>
 
 <h1 align="center">Agente LOPDP</h1>
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/capturas/terminal.png" alt="El agente hace preguntas de sí o no en la terminal y guarda el informe" width="820" />
+  <img src="https://raw.githubusercontent.com/juanmasvc-source/agente-lopdp/main/assets/capturas/terminal.png" alt="El agente hace preguntas de sí o no en la terminal y guarda el informe" width="820" />
 </p>
 
 ## Para qué sirve
@@ -30,8 +30,8 @@ Todo corre en tu computadora: tu código y tus documentos no se envían a ningú
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/capturas/informe.png" alt="Tabla con el estado de cada obligación de la LOPDP" /></td>
-    <td width="50%"><img src="assets/capturas/pasos.png" alt="Pasos concretos para cumplir, con lo que encontró en el código" /></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/juanmasvc-source/agente-lopdp/main/assets/capturas/informe.png" alt="Tabla con el estado de cada obligación de la LOPDP" /></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/juanmasvc-source/agente-lopdp/main/assets/capturas/pasos.png" alt="Pasos concretos para cumplir, con lo que encontró en el código" /></td>
   </tr>
   <tr>
     <td align="center">El estado de cada obligación, con su artículo</td>
