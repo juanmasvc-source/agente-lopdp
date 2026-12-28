@@ -1,36 +1,47 @@
-# Agente LOPDP
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo de Agente LOPDP" width="160" />
+</p>
 
-Revisa si tu negocio cumple la **Ley Orgánica de Protección de Datos Personales (LOPDP)** del
-Ecuador y te da una lista de pasos para cumplirla.
+<h1 align="center">Agente LOPDP</h1>
 
-Responde al problema
-["Agente LOPDP"](https://soluciones.redplanettribe.org/problemas/12-agente-lopdp) publicado en
-[soluciones.redplanettribe.org](https://soluciones.redplanettribe.org): pequeñas empresas que no
-tienen dinero para abogados y necesitan saber si cumplen la ley.
+<p align="center"><b>Revisa si tu negocio cumple la Ley de Protección de Datos Personales del Ecuador y te dice qué hacer, sin pagar un abogado.</b></p>
 
-## Qué hace
+<p align="center">
+  <a href="#cómo-usarlo">Cómo usarlo</a> ·
+  <a href="ejemplos/informe-ejemplo.md">Informe de ejemplo</a> ·
+  <a href="LICENSE">Licencia MIT</a>
+</p>
 
-1. **Te hace preguntas** sobre cómo manejas los datos (sí / no / no sé). Solo pregunta lo que te
-   aplica: si no tratas datos de menores, no te pregunta por ellos.
-2. **Revisa tu código** (opcional): encuentra qué datos personales y sensibles manejas, contraseñas
-   sin cifrar, claves escritas en el código, conexiones sin HTTPS, datos personales en los logs,
-   formularios sin casilla de consentimiento, servicios que envían datos fuera del país, y si
-   falta la política de privacidad o la opción de borrar la cuenta.
-3. **Revisa tus documentos legales** (opcional): comprueba que tu política de privacidad tenga lo
-   que pide el Art. 12 y que tus contratos con proveedores tengan las cláusulas de encargo.
-4. **Te entrega un informe** con el estado de 18 obligaciones de la ley, cada una con su artículo,
-   y los pasos para cumplir, ordenados por urgencia.
-5. **Te escribe el borrador de tu política de privacidad** con lo que encontró en tu código: qué
-   datos recoges, qué servicios los llevan fuera del país y los derechos que pide el Art. 12. Solo
-   completas lo que está entre corchetes.
-6. **Vigila tu proyecto en cada cambio**: como GitHub Action, revisa cada push o pull request y
-   deja el informe en el resumen del chequeo.
+<p align="center">
+  <img src="assets/capturas/terminal.png" alt="El agente hace preguntas de sí o no en la terminal y guarda el informe" width="820" />
+</p>
 
-Todo corre en tu computadora. Tu código y tus documentos no se envían a ningún servidor.
+## Para qué sirve
 
-Mira un informe de ejemplo en [`ejemplos/informe-ejemplo.md`](ejemplos/informe-ejemplo.md).
+- **Te pregunta** cómo manejas los datos (sí, no, no sé), solo lo que te aplica.
+- **Revisa tu código**: datos sensibles, contraseñas sin cifrar, claves en el código, formularios sin consentimiento y servicios que envían datos fuera del país.
+- **Te entrega un informe** con 18 obligaciones de la ley, cada una con su artículo y los pasos para cumplir, ordenados por urgencia.
+- **Escribe el borrador de tu política de privacidad** con lo que encontró.
+- **Funciona como GitHub Action**: revisa cada cambio de tu proyecto.
 
-## Instalación
+Todo corre en tu computadora: tu código y tus documentos no se envían a ningún servidor.
+
+## Cómo se ve
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/capturas/informe.png" alt="Tabla con el estado de cada obligación de la LOPDP" /></td>
+    <td width="50%"><img src="assets/capturas/pasos.png" alt="Pasos concretos para cumplir, con lo que encontró en el código" /></td>
+  </tr>
+  <tr>
+    <td align="center">El estado de cada obligación, con su artículo</td>
+    <td align="center">Qué hacer primero y qué encontró en tu código</td>
+  </tr>
+</table>
+
+<sub>Capturas con un proyecto de prueba y respuestas de ejemplo, sin datos reales.</sub>
+
+## Cómo usarlo
 
 Necesitas Python 3.10 o más nuevo. No usa librerías externas.
 
@@ -38,18 +49,13 @@ Necesitas Python 3.10 o más nuevo. No usa librerías externas.
 git clone https://github.com/juanmasvc-source/agente-lopdp
 cd agente-lopdp
 pip install .
+agente-lopdp --codigo ./mi-proyecto --nombre "Mi Tienda" --salida informe.md
 ```
 
-Para leer documentos PDF, instala también `pdftotext` (paquete `poppler-utils` en Linux,
-`poppler` en macOS con Homebrew). Los `.docx`, `.md`, `.txt` y `.html` se leen sin nada extra.
+<details>
+<summary><b>Todas las opciones</b></summary>
 
-## Uso
-
-Solo el cuestionario:
-
-```sh
-agente-lopdp
-```
+Solo el cuestionario: `agente-lopdp`
 
 Cuestionario, código y documentos, con el informe guardado en un archivo:
 
@@ -107,7 +113,10 @@ El informe aparece en el resumen de cada ejecución.
 El programa termina con código `1` si alguna obligación sale como "No cumple", así que puedes
 usarlo en una revisión automática (por ejemplo, en GitHub Actions).
 
-## Cómo decide el estado de cada obligación
+</details>
+
+<details>
+<summary><b>Cómo decide el estado de cada obligación</b></summary>
 
 - **❌ No cumple**: respondiste "no", o el código tiene un problema grave (por ejemplo, una
   contraseña escrita en el código).
@@ -119,7 +128,11 @@ usarlo en una revisión automática (por ejemplo, en GitHub Actions).
 Lo que encuentra el código pesa más que las respuestas: si dices que no tratas datos de salud
 pero el código tiene un campo `diagnostico`, te pide revisarlo.
 
-## Límites
+</details>
+
+<details>
+<summary><b>Límites</b></summary>
+
 
 - **No es asesoría legal.** Es una guía práctica para empezar. Para decisiones importantes, consulta
   a un abogado o a la Superintendencia de Protección de Datos Personales.
@@ -129,7 +142,10 @@ pero el código tiene un campo `diagnostico`, te pide revisarlo.
 - Se basa en el texto de la LOPDP (Registro Oficial Suplemento 459, 26 de mayo de 2021). No cubre
   todavía todo el Reglamento ni las resoluciones de la Superintendencia.
 
-## Desarrollo
+</details>
+
+<details>
+<summary><b>Desarrollo</b></summary>
 
 ```sh
 pip install -e ".[test]"
@@ -139,6 +155,11 @@ pytest
 Las obligaciones están en `src/agente_lopdp/obligaciones.py` y las preguntas en
 `src/agente_lopdp/cuestionario.py`. Si sabes de la ley y ves un error, abre un issue o un PR.
 
-## Licencia
+Para leer documentos PDF, instala también `pdftotext` (paquete `poppler-utils` en Linux,
+`poppler` en macOS con Homebrew). Los `.docx`, `.md`, `.txt` y `.html` se leen sin nada extra.
 
-[MIT](LICENSE).
+</details>
+
+---
+
+Responde al problema ["Agente LOPDP"](https://soluciones.redplanettribe.org/problemas/12-agente-lopdp) de [soluciones.redplanettribe.org](https://soluciones.redplanettribe.org). **No es asesoría legal**: es una guía práctica para empezar. Licencia [MIT](LICENSE).
